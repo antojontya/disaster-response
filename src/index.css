@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #EEF2F7;
+    color: #0F172A;
+    color-scheme: light;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark {
+    background-color: #0B0F17;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+    background-attachment: fixed;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 42%),
+      radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.12), transparent 40%),
+      radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.08), transparent 45%);
+  }
+
+  html.dark body {
+    background-color: #0B0F17;
+    background-image:
+      radial-gradient(circle at 14% 6%, rgba(56, 189, 248, 0.10), transparent 38%),
+      radial-gradient(circle at 88% 10%, rgba(245, 158, 11, 0.08), transparent 36%),
+      radial-gradient(circle at 52% 96%, rgba(16, 185, 129, 0.06), transparent 42%);
+  }
+}
+
+/* Liquid Glass Surface Primitives (Adaptive Light + Dark) */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(241, 245, 249, 0.62) 100%
+  );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 30px -12px rgba(15, 23, 42, 0.10);
+}
+
+.dark .liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 28, 46, 0.74) 0%,
+    rgba(11, 15, 23, 0.68) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 16px 38px -16px rgba(2, 6, 23, 0.75);
+}
+
+.liquid-glass-header {
+  background: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+.dark .liquid-glass-header {
+  background: rgba(11, 15, 23, 0.78);
+}
+
+.liquid-glass-cell {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .liquid-glass-cell {
+  background: rgba(11, 15, 23, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ping {
+  animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-ping {
+    animation: none;
+  }
+}
+
+#windy {
+  width: 100%;
+  height: 100%;
+  background: #0B0F17;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AegisEO — Tactical Earth Observation & Flood Command",
+  "description": "Mission-control satellite telemetry, live Windy.com atmospheric intelligence, Gemini AI Weather forecasting, ISRO multi-temporal SAR/Optical analysis, UAV georeferencing, and 4-agent rescue dispatch for coastal flood response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
